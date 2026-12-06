@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import RepoSearch from './components/RepoSearch.vue'
-import RepoDetails, { type RepoData } from './components/RepoDetails.vue'
+import RepoDetails, { type RepoData, type CommitData, type ContributorData, type ReleaseData } from './components/RepoDetails.vue'
 
 const repo = ref<RepoData | null>(null)
 const languages = ref<Record<string, number>>({})
+const readmeHtml = ref<string>('')
+const commits = ref<CommitData[]>([])
+const contributors = ref<ContributorData[]>([])
+const releases = ref<ReleaseData[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
 
@@ -13,6 +17,10 @@ const handleSearch = async (repoFullName: string) => {
   error.value = null
   repo.value = null
   languages.value = {}
+  readmeHtml.value = ''
+  commits.value = []
+  contributors.value = []
+  releases.value = []
 
   try {
     // 1. Fetch Repository Details
@@ -29,12 +37,29 @@ const handleSearch = async (repoFullName: string) => {
     const repoData: RepoData = await repoRes.json()
     repo.value = repoData
 
-    // 2. Fetch Languages
-    if (repoData.languages_url) {
-      const langRes = await fetch(repoData.languages_url)
-      if (langRes.ok) {
-        languages.value = await langRes.json()
-      }
+    // 2. Fetch Languages, README, Commits, Contributors, Releases in parallel
+    const [langRes, readmeRes, commitsRes, contributorsRes, releasesRes] = await Promise.all([
+      repoData.languages_url ? fetch(repoData.languages_url) : Promise.resolve(null),
+      fetch(`https://api.github.com/repos/${repoFullName}/readme`, { headers: { Accept: 'application/vnd.github.html' } }),
+      fetch(`https://api.github.com/repos/${repoFullName}/commits?per_page=10`),
+      fetch(`https://api.github.com/repos/${repoFullName}/contributors?per_page=10`),
+      fetch(`https://api.github.com/repos/${repoFullName}/releases?per_page=10`)
+    ])
+
+    if (langRes && langRes.ok) {
+      languages.value = await langRes.json()
+    }
+    if (readmeRes.ok) {
+      readmeHtml.value = await readmeRes.text()
+    }
+    if (commitsRes.ok) {
+      commits.value = await commitsRes.json()
+    }
+    if (contributorsRes.ok) {
+      contributors.value = await contributorsRes.json()
+    }
+    if (releasesRes.ok) {
+      releases.value = await releasesRes.json()
     }
   } catch (err: any) {
     error.value = err.message || 'An unexpected error occurred while fetching repository details.'
@@ -102,6 +127,10 @@ const handleBack = () => {
         v-else-if="repo"
         :repo="repo"
         :languages="languages"
+        :readmeHtml="readmeHtml"
+        :commits="commits"
+        :contributors="contributors"
+        :releases="releases"
         @back="handleBack"
       />
 
