@@ -1,48 +1,70 @@
-# Booom
+# Booom - GitHub Repository Inspector 🚀
 
-This template should help get you started developing with Vue 3 in Vite.
+> **🤖 Built Entirely by AI:** This project was architected, engineered, designed, and implemented from scratch by an **AI Autonomous Software Engineering Agent**.
 
-## Recommended IDE Setup
+**Booom** is a modern, feature-rich web application built with **Vue 3** and **Tailwind CSS** that allows developers to inspect any public GitHub repository in depth.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+---
 
-## Recommended Browser Setup
+## 🛠️ Tech Stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Framework:** [Vue 3](https://vuejs.org/) (Composition API with `<script setup>`)
+- **Build Tool:** [Vite](https://vite.dev/) with `@tailwindcss/vite`
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) & `@tailwindcss/typography`
+- **Language:** TypeScript
+- **State & Storage:** LocalStorage for search history & reactive component state
+- **API:** GitHub REST API (Repositories, Languages, README HTML, Commits, Contributors, Releases, Issues, Git Trees, Licenses)
 
-## Type Support for `.vue` Imports in TS
+---
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## ✨ Implemented Features & Architecture
 
-## Customize configuration
+1. **Repository Search & History:**
+   - Search input supporting `owner/repo` format with quick-select shortcuts for popular repositories (`vuejs/core`, `facebook/react`, `tailwindlabs/tailwindcss`, `torvalds/linux`).
+   - Recent search history persisted in `localStorage` for quick one-click re-inspection.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+2. **Comprehensive Dashboard & Metrics:**
+   - Owner avatar, repo description, topics/tags, license badge, default branch.
+   - Core metrics: Stars, Forks, Open Issues, Watchers, Subscribers, and Network count.
+   - Official GitHub language dot color breakdown with percentage calculation and visual progress bar.
 
-## Project Setup
+3. **Multi-Tab Inspector:**
+   - **Overview:** Core stats, language breakdown, timeline (created/updated dates).
+   - **README:** Rendered Markdown documentation with automatic relative image/link URL rewriting to GitHub raw content.
+   - **Commits:** Feed of recent commit hashes, messages, authors, and timestamps.
+   - **Contributors:** Top contributors grid with avatars and contribution counts.
+   - **Releases:** Releases and version tags explorer.
+   - **Issues:** Open issues & pull requests explorer with colored GitHub label tags.
+   - **Files:** Code tree browser with real-time file/folder search and filtering.
 
-```sh
+4. **Interactive Modal:**
+   - **License Viewer:** Modal displaying repository license metadata, SPDX ID, and full legal text.
+
+5. **Theme Customizer & Polish:**
+   - Instant Dark Mode / Light Mode toggle.
+   - Dynamic accent color selector (Emerald, Indigo, Violet, Rose, Amber).
+   - "Copy Summary" button to copy a formatted Markdown summary to the clipboard.
+
+---
+
+## 🚀 Project Setup & Development
+
+### 1. Install Dependencies
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
-
-```sh
+### 2. Run Development Server
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
+### 3. Build for Production
+```bash
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
+### 4. Type-Checking
+```bash
+npm run type-check
 ```
