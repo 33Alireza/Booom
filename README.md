@@ -68,3 +68,15 @@ npm run build
 ```bash
 npm run type-check
 ```
+
+---
+
+## 🌐 Deploying to GitHub Pages
+
+This project includes a pre-configured GitHub Actions workflow (`.github/workflows/deploy.yml`) and Vite relative base configuration (`base: './'`).
+
+To deploy on GitHub Pages:
+1. Push your repository to GitHub.
+2. Go to your GitHub repository **Settings** -> **Pages**.
+3. Under **Build and deployment**, select **Source** as **GitHub Actions**.
+4. Push a commit or trigger the action; GitHub Actions will automatically build and deploy your app!
